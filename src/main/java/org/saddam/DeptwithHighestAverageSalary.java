@@ -5,18 +5,18 @@ import java.util.stream.Collectors;
 
 public class DeptwithHighestAverageSalary {
     static void main() {
-        List<Employee> employees = List.of(
-                new Employee("Alice", "HR", 50000),
-                new Employee("Bob", "IT", 80000),
-                new Employee("Charlie", "IT", 90000),
-                new Employee("David", "Finance", 75000),
-                new Employee("Eva", "Finance", 85000),
-                new Employee("Frank", "HR", 60000)
+        List<EMp> employees = List.of(
+                new EMp("Alice", "HR", 50000),
+                new EMp("Bob", "IT", 80000),
+                new EMp("Charlie", "IT", 90000),
+                new EMp("David", "Finance", 75000),
+                new EMp("Eva", "Finance", 85000),
+                new EMp("Frank", "HR", 60000)
         );
 
         var result = Collections.max(
                 employees.stream()
-                        .collect(Collectors.groupingBy(Employee::getDepartment, Collectors.averagingDouble(Employee::getSalary)))
+                        .collect(Collectors.groupingBy(EMp::getDepartment, Collectors.averagingDouble(EMp::getSalary)))
                         .entrySet(),
                 Map.Entry.comparingByValue()
         );
@@ -25,12 +25,12 @@ public class DeptwithHighestAverageSalary {
     }
 }
 
-class Employee {
+class EMp {
     private String name;
     private String department;
     private double salary;
 
-    public Employee(String name, String department, double salary) {
+    public EMp(String name, String department, double salary) {
         this.name = name;
         this.department = department;
         this.salary = salary;
